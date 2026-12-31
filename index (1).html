@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary, Jenelyn!</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#3d1e26;--rose:#5c2c38;--dusty:#b56576;--blush:#e5989b;--petal:#f7cad0;--cream:#fdf6f5;--ink:#4a202a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cormorant Garamond',serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+  background:repeating-linear-gradient(90deg,#47212b 0,#75394a 45px,#47212b 90px)}
+h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400}
+button{font-family:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid #fff}
+.hidden{display:none!important}
+
+/* Lock screen */
+#lock{min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4rem;padding:2rem}
+.tv{width:360px;max-width:100%;display:flex;gap:12px;padding:18px;border-radius:24px;border:4px solid #e5b3bb;
+  background:linear-gradient(145deg,#c98a95,#8f525d);box-shadow:0 25px 50px #0007}
+.screen{flex:1;height:220px;position:relative;overflow:hidden;border-radius:16px;border:4px solid #593039;background:#2b181d}
+.screen video{width:100%;height:100%;object-fit:cover}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(#ffe4e833 1px,transparent 0) 0 0/4px 4px;animation:noise .2s infinite}
+@keyframes noise{50%{transform:translate(-2px,2px)}}
+.knobs{width:44px;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+.knobs i{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(var(--petal),var(--dusty))}
+.top{width:240px;height:16px;margin:6px auto 0;border-radius:50%;background:var(--dusty)}
+.leg{width:28px;height:70px;margin:auto;background:#75394a}
+.pad{text-align:center}
+.pad h2{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:3px;color:var(--petal)}
+.slots{display:flex;justify-content:center;gap:14px;margin:12px 0}
+.slots span{width:52px;height:52px;display:grid;place-items:center;border-radius:12px;border:1px solid #f7cad088;background:#ffe4e82e;font-size:1.5rem}
+.keys{display:inline-grid;grid-template-columns:repeat(3,68px);gap:12px;padding:18px;border-radius:22px;background:#f7cad024}
+.keys button{height:54px;border-radius:12px;background:#ffebee38;color:#fff;font-size:1.5rem;font-weight:700;transition:transform .1s,background .2s}
+.keys button:active,.keys button.tap{transform:scale(.86);background:var(--blush);box-shadow:0 0 18px var(--petal)}
+.slots span.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.heart{position:fixed;z-index:30;pointer-events:none;font-size:1.4rem;animation:float .8s ease-out forwards}
+@keyframes float{to{transform:translateY(-70px) scale(1.4);opacity:0}}
+
+/* Theater curtain */
+.curtain{position:fixed;top:0;bottom:0;width:51%;z-index:20;box-shadow:0 0 40px #000a;transition:transform 1.6s cubic-bezier(.7,0,.3,1);
+  background:repeating-linear-gradient(90deg,#4a0f1c 0,#9b2338 35px,#4a0f1c 70px)}
+#curtainL{left:0;transform:translateX(-105%)}
+#curtainR{right:0;transform:translateX(105%)}
+body.closed .curtain{transform:none!important}
+
+#denied{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#2d1219cc}
+.card{background:#f9e3e6;color:var(--ink);padding:2rem 3rem;border-radius:24px;text-align:center}
+.card div{font-size:4rem;margin:.5rem}
+.pill{background:var(--dusty);color:#fff;padding:10px 30px;border-radius:30px;font-size:1.15rem;font-weight:700}
+
+/* Scrapbook */
+section{max-width:900px;margin:auto;padding:3rem 1.2rem;text-align:center}
+h1{font-size:clamp(2.8rem,8vw,4.5rem);text-shadow:0 4px 15px #0008}
+.frame{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;align-items:center;background:var(--cream);color:var(--ink);
+  border:14px double var(--blush);border-radius:40px;padding:2rem}
+.strip{width:250px;background:#fff;padding:12px 12px 24px;display:grid;gap:10px;transform:rotate(-3deg);box-shadow:0 12px 28px #4a202a44}
+.photo{aspect-ratio:4/3;width:100%;object-fit:cover;background:#f7e1e5}
+.side{display:grid;gap:1.2rem;width:300px;max-width:100%}
+.cal{background:#fff;padding:1rem;border-top:6px solid var(--dusty);border-radius:14px;transform:rotate(3deg);box-shadow:0 12px 25px #4a202a33}
+.cal h2{font-size:2.6rem}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:1rem}
+.days .mark{background:var(--dusty);color:#fff;border-radius:50%;font-weight:700}
+.letter{max-width:720px;margin-top:2rem;background:#fff9fa;color:var(--ink);border:12px solid var(--petal);border-radius:24px;padding:2.5rem;text-align:left;font-size:1.35rem;line-height:1.7}
+.letter h2{font-size:3rem;color:var(--dusty)}
+.letter p{margin-top:1rem}
+.vinyl{width:240px;height:240px;margin:1rem auto;border-radius:50%;display:grid;place-items:center;
+  background:repeating-radial-gradient(#1f1216 0 4px,#362027 5px,#1f1216 7px);animation:spin 12s linear infinite}
+.vinyl span{width:90px;height:90px;border-radius:50%;background:var(--dusty);display:grid;place-items:center;font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:1.5rem}
+.row .photo{width:200px;border:8px solid var(--cream)}
+.closing{font-size:1.6rem;line-height:1.6}
+.closing h1{margin-bottom:1rem}
+@media (prefers-reduced-motion:reduce){.vinyl,.screen::after{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="curtain" id="curtainL"></div>
+<div class="curtain" id="curtainR"></div>
+
+<main id="lock">
+  <div>
+    <div class="tv">
+      <div class="screen">
+        <!-- VIDEO SA TV: palitan ang video.mp4 -->
+        <video src="video.mp4" autoplay muted loop playsinline></video>
+      </div>
+      <div class="knobs"><i></i><i></i></div>
+    </div>
+    <div class="top"></div><div class="leg"></div>
+  </div>
+  <div class="pad">
+    <h2>ENTER CODE</h2>
+    <div class="slots"><span>💗</span><span>💗</span><span>💗</span><span>💗</span></div>
+    <div class="keys" id="keys"></div>
+  </div>
+</main>
+
+<div id="denied" class="hidden">
+  <div class="card">
+    <h2 style="font-family:inherit;font-weight:700">ACCESS DENIED</h2>
+    <div>🔒</div>
+    <button class="pill" id="retry">RETRY</button>
+  </div>
+</div>
+
+<!-- PAGE 1 -->
+<div id="main" class="hidden">
+  <section>
+    <h1 style="margin-bottom:28px">Happy anniversary, Merry Christmas, and Happy New Year, my love!!!</h1>
+    <div class="frame">
+      <!-- PHOTOS: ilagay ang photo1.jpg hanggang photo6.jpg -->
+      <div class="strip">
+        <img class="photo" src="photo1.jpg" alt="Photo 1">
+        <img class="photo" src="photo2.jpg" alt="Photo 2">
+        <img class="photo" src="photo3.jpg" alt="Photo 3">
+      </div>
+      <div class="side">
+        <p style="font-size:1.4rem"><em>December 7, 2023</em></p>
+        <div class="cal">
+          <p>2023</p>
+          <h2>December</h2>
+          <div class="days" id="days"><b>Su</b><b>Mo</b><b>Tu</b><b>We</b><b>Th</b><b>Fr</b><b>Sa</b></div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:2rem"><button class="pill" id="more">There's more...</button></p>
+  </section>
+</div>
+
+<!-- PAGE 2: LETTER -->
+<div id="page2" class="hidden">
+  <section class="letter">
+    <h2>My Jenelyn,</h2>
+    <p>Hi, love! Happy anniversary, Merry Christmas, and Happy new year. Happy anniversary, my love!!! I know that you know po na This year was very tough for us, lalo na po on ur side. I'm sorry for everything, love. I'm sorry if i fucked up, I'm sorry for all the mistakes I've done this year, i know loving me is exhausting love, i'm sorry. I promise po na mas magiging better person pa po ako hindi lang po para saatin kundi para sa'kin din. I can't wait to reach our pangaraps nang magkasama, love. Please sa'kin lang ikaw ha? Stay with me po :‹ . Ikaw ang best gift ever na dumatin sa buhay ko, 3 years mo na pinapasaya ang puso ko. Mahal kita, love. Mahal kita, mahal kita kahit malungkot, mahal kita kahit magulo, mahal kita, mahal kita araw-araw, mahal kita kita lalo na sa mga araw na feel mo po ay hindi ikaw kamahal-mahal, mahal kita palagi, mahal kita to the point na I'd cause incursion for you, mahal kita habang buhay, at habang buhay kitang pipiliin, jenelyn ko.</p>
+    <p>Alam ko po na habang binabasa mo itong sulat na ginawa ko ay sad ikaw. I know po hindi merry ang Christmas mo and Hindi Happy ang new year mo. At lalong naiintindihan ko po kung gaano kahirap iwanan ang taon na ito. Palagi mo po na tatandaan na naandito lang ako palagi sa'yo, love. Yes the word "palagi" is for sure may doubt na ikaw, we know what happened last, but i promise that it will never happen again. Naandito lang po ako palagi, love, lalo na sa mga araw na sobrang gulo, sobrang hirap, sobrang sakit, sobrang lungkot, at sa mga araw na kahit ikaw na mismo hindi na maintindihan ang sarili mo. huwag mo po isipin na mag-isa ka, okay? naandito po ako palagi para sa'yo na handang makinig at gustong maintindihan ka palagi. I know love sobrang hirap at sakit pero eto po yung reality :‹. Please always remember na wala po ikaw kasalanan, okay? Tara po, magkasama natin tuparin ang mga ipinangako kay tita !!!</p>
+    <p>HABANG BUHAY KITANG MAMAHALIN, MINAMAHAL KONG JENELYN. 😙🫶🏻</p>
+    <p class="script" style="width:max-content;max-width:100%;margin-left:auto;text-align:center;font-size:2.3rem">MEK<br>Ur poging Boyfriend</p>
+  </section>
+
+  <section>
+    <h1>Ikaw at Ako</h1>
+    <div class="vinyl"><span>Our song</span></div>
+    <!-- SONG: ilagay ang song.mp3 -->
+    <audio id="song" src="song.mp3" controls loop preload="auto"></audio>
+    <div class="row">
+      <img class="photo" src="photo4.jpg" alt="Photo 4">
+      <img class="photo" src="photo5.jpg" alt="Photo 5">
+      <img class="photo" src="photo6.jpg" alt="Photo 6">
+    </div>
+  </section>
+
+  <section class="closing">
+    <h1>Happy Anniversary, my love</h1>
+    <p>Forever grateful and thankful to have you in my life, my jenelyn! Im the luckiest!!!</p>
+  </section>
+</div>
+
+<script>
+const CORRECT_CODE = "1207";
+let enteredCode = "";
+let unlocking = false;
+const $ = id => document.getElementById(id);
+const slots = document.querySelectorAll(".slots span");
+
+function update() {
+  slots.forEach((s, i) => s.textContent = enteredCode[i] || "💗");
+}
+
+function press(key) {
+  if (unlocking) return;
+  if (key === "DEL") enteredCode = enteredCode.slice(0, -1);
+  else if (enteredCode.length < 4) enteredCode += key;
+  else return;
+  update();
+  if (key !== "DEL") {
+    const slot = slots[enteredCode.length - 1];
+    slot.classList.remove("pop");
+    void slot.offsetWidth; // para umulit ang animation
+    slot.classList.add("pop");
+  }
+  if (enteredCode.length === 4) setTimeout(check, 400);
+}
+
+function check() {
+  if (enteredCode.length !== 4) return;
+  if (enteredCode !== CORRECT_CODE) return $("denied").classList.remove("hidden");
+  unlocking = true;
+  go("main");
+}
+
+// Kurtina effect sa bawat lipat ng page
+function go(page) {
+  if (document.body.classList.contains("closed")) return;
+  document.body.classList.add("closed");      // sasara ang kurtina
+  setTimeout(() => {
+    show(page);
+    document.body.classList.remove("closed"); // bubukas ang kurtina
+  }, 2000);
+}
+
+function show(page) {
+  ["lock", "main", "page2"].forEach(id => $(id).classList.toggle("hidden", id !== page));
+  window.scrollTo(0, 0);
+}
+
+["1","2","3","4","5","6","7","8","9",".","0","DEL"].forEach(k => {
+  const b = document.createElement("button");
+  b.textContent = k;
+  b.onclick = () => {
+    press(k);
+    b.classList.add("tap");
+    setTimeout(() => b.classList.remove("tap"), 150);
+    const r = b.getBoundingClientRect();
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = "💗";
+    h.style.left = r.left + r.width / 2 - 12 + "px";
+    h.style.top = r.top + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 800);
+  };
+  $("keys").appendChild(b);
+});
+
+$("retry").onclick = () => {
+  $("denied").classList.add("hidden");
+  enteredCode = "";
+  update();
+};
+
+// Tutugtog ang kanta pagka-click
+$("more").onclick = () => {
+  $("song").play().catch(() => {});
+  go("page2");
+};
+
+// December 1, 2023 ay Friday, kaya 5 blank muna
+for (let i = -4; i <= 31; i++) {
+  const d = document.createElement("span");
+  if (i > 0) d.textContent = i;
+  if (i === 7) d.className = "mark";
+  $("days").appendChild(d);
+}
+</script>
+</body>
+</html>
